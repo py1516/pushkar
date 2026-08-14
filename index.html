@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨ A Special Celebration</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Confetti & Particles -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Background Balloons -->
+    <div class="balloon-bg" id="balloon-container"></div>
+
+    <!-- 1. ENTRANCE SCREEN (Envelope Invitation) -->
+    <section class="screen active" id="entrance-screen">
+        <div class="entrance-container">
+            <h1 class="sparkle-text">For a Truly Precious Soul 🫶</h1>
+            <p class="entrance-subtitle">Something special is waiting behind this invitation… Open to discover the celebration</p>
+            
+            <div class="envelope-wrapper" id="envelope-btn">
+                <div class="envelope">
+                    <!-- Envelope Flap (top flap) -->
+                    <div class="envelope-flap"></div>
+                    
+                    <!-- Envelope Front Cover (watercolor lavender & twine) -->
+                    <div class="envelope-front">
+                        <div class="lavender-drawing">
+                            <svg viewBox="0 0 200 150" class="lavender-svg">
+                                <!-- Lavender Stems -->
+                                <path d="M90 140 C95 110 92 80 88 50" stroke="#7a8d75" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                                <path d="M100 140 C98 105 104 75 108 45" stroke="#7a8d75" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                                <path d="M110 140 C105 115 112 85 116 55" stroke="#7a8d75" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                                <path d="M80 140 C88 112 84 90 80 65" stroke="#7a8d75" stroke-width="1.2" fill="none" stroke-linecap="round" />
+                                <path d="M120 140 C112 110 120 92 124 70" stroke="#7a8d75" stroke-width="1.2" fill="none" stroke-linecap="round" />
+                                
+                                <!-- Lavender Leaves -->
+                                <path d="M87 110 Q80 105 85 95 Q90 105 87 110" fill="#7a8d75" />
+                                <path d="M103 100 Q112 95 107 85 Q102 95 103 100" fill="#7a8d75" />
+                                <path d="M94 120 Q88 118 92 110 Q98 115 94 120" fill="#7a8d75" />
+                                <path d="M110 115 Q118 112 113 102 Q108 110 110 115" fill="#7a8d75" />
+
+                                <!-- Lavender Flowers (grouped circles/ellipses in purple) -->
+                                <!-- Stem 1 (Left-ish, 80 65) -->
+                                <circle cx="80" cy="65" r="3.2" fill="#8e7da0" />
+                                <circle cx="78" cy="61" r="2.7" fill="#a797b9" />
+                                <circle cx="83" cy="62" r="3" fill="#78658c" />
+                                <circle cx="80" cy="56" r="3.2" fill="#8e7da0" />
+                                <circle cx="77" cy="52" r="2.7" fill="#a797b9" />
+                                <circle cx="82" cy="51" r="3" fill="#78658c" />
+                                <circle cx="79" cy="46" r="2.7" fill="#8e7da0" />
+                                <circle cx="81" cy="41" r="2.2" fill="#a797b9" />
+
+                                <!-- Stem 2 (Main Left, 88 50) -->
+                                <circle cx="88" cy="50" r="3.7" fill="#8e7da0" />
+                                <circle cx="85" cy="45" r="3.2" fill="#a797b9" />
+                                <circle cx="91" cy="46" r="3.4" fill="#78658c" />
+                                <circle cx="87" cy="39" r="3.7" fill="#8e7da0" />
+                                <circle cx="84" cy="33" r="3.2" fill="#a797b9" />
+                                <circle cx="90" cy="34" r="3.4" fill="#78658c" />
+                                <circle cx="86" cy="27" r="3.2" fill="#8e7da0" />
+                                <circle cx="88" cy="21" r="2.7" fill="#a797b9" />
+                                <circle cx="85" cy="16" r="2.2" fill="#78658c" />
+
+                                <!-- Stem 3 (Center, 108 45) -->
+                                <circle cx="108" cy="45" r="3.7" fill="#78658c" />
+                                <circle cx="105" cy="40" r="3.4" fill="#8e7da0" />
+                                <circle cx="111" cy="41" r="3.2" fill="#a797b9" />
+                                <circle cx="107" cy="34" r="3.7" fill="#78658c" />
+                                <circle cx="104" cy="28" r="3.4" fill="#8e7da0" />
+                                <circle cx="110" cy="29" r="3.2" fill="#a797b9" />
+                                <circle cx="106" cy="22" r="3.2" fill="#78658c" />
+                                <circle cx="108" cy="16" r="2.7" fill="#8e7da0" />
+                                <circle cx="105" cy="11" r="2.2" fill="#a797b9" />
+
+                                <!-- Stem 4 (Right-ish, 116 55) -->
+                                <circle cx="116" cy="55" r="3.7" fill="#8e7da0" />
+                                <circle cx="113" cy="50" r="3.2" fill="#a797b9" />
+                                <circle cx="119" cy="51" r="3.4" fill="#78658c" />
+                                <circle cx="115" cy="44" r="3.7" fill="#8e7da0" />
+                                <circle cx="112" cy="38" r="3.2" fill="#a797b9" />
+                                <circle cx="118" cy="39" r="3.4" fill="#78658c" />
+                                <circle cx="114" cy="32" r="3.2" fill="#8e7da0" />
+                                <circle cx="116" cy="26" r="2.7" fill="#a797b9" />
+                                <circle cx="113" cy="21" r="2.2" fill="#78658c" />
+
+                                <!-- Stem 5 (Far Right, 124 70) -->
+                                <circle cx="124" cy="70" r="3.2" fill="#8e7da0" />
+                                <circle cx="121" cy="66" r="2.7" fill="#a797b9" />
+                                <circle cx="126" cy="67" r="3" fill="#78658c" />
+                                <circle cx="123" cy="61" r="3.2" fill="#8e7da0" />
+                                <circle cx="120" cy="57" r="2.7" fill="#a797b9" />
+                                <circle cx="125" cy="56" r="3" fill="#78658c" />
+                                <circle cx="122" cy="51" r="2.7" fill="#8e7da0" />
+                                <circle cx="124" cy="46" r="2.2" fill="#a797b9" />
+                            </svg>
+                        </div>
+                        <div class="envelope-signature">with love</div>
+                    </div>
+                    
+                    <!-- Envelope Twine strings crossing -->
+                    <div class="envelope-twine-h"></div>
+                    <div class="envelope-twine-v"><                    <!-- Envelope Interior Card (revealed when unraveled) -->
+                    <div class="envelope-card">
+                        <div class="card-interior">
+                            <span class="elegant-seal">✨</span>
+                            <h3>Yaaaa🌷...</h3>
+                            <p>For a Precious Soul</p>
+                        </div>
+                    </div>
+
+                    <!-- Jute Twine Bow -->
+                    <div class="twine-bow">
+                        <svg viewBox="0 0 100 60" class="twine-bow-svg">
+                            <!-- Left Loop -->
+                            <path d="M50,25 C25,5 15,20 50,25" fill="none" stroke="#bead93" stroke-width="3" stroke-linecap="round" />
+                            <!-- Right Loop -->
+                            <path d="M50,25 C75,5 85,20 50,25" fill="none" stroke="#bead93" stroke-width="3" stroke-linecap="round" />
+                            <!-- Hanging string left -->
+                            <path d="M48,25 Q35,40 30,52" fill="none" stroke="#bead93" stroke-width="2.5" stroke-linecap="round" />
+                            <!-- Hanging string right -->
+                            <path d="M52,25 Q65,42 62,55" fill="none" stroke="#bead93" stroke-width="2.5" stroke-linecap="round" />
+                            <!-- Knot center -->
+                            <circle cx="50" cy="25" r="5.5" fill="#9e8a71" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MAIN CELEBRATION DASHBOARD -->
+    <section class="screen" id="celebration-screen">
+        <header class="main-header">
+            <div class="header-content">
+                <h1 class="festive-title">Happy Birthday, <span id="birthday-name-display">Yaminiii</span>! 🎉</h1>
+                <p class="celebration-tagline" id="dynamic-tagline">Here's to a year of dreams fulfilled, endless smiles, and pure happiness!</p>
+            <!-- Dashboard Navigation Tabs -->
+            <nav class="glass-nav">
+                <button class="nav-tab active" data-tab="cake-cut-tab">🌼</button>
+                <button class="nav-tab" data-tab="letter-tab">⭐</button>
+                <button class="nav-tab" data-tab="journey-tab">⏳</button>
+                <button class="nav-tab" data-tab="milestones-tab">📅</button>
+                <button class="nav-tab" data-tab="voice-tab">🌷</button>
+            </nav>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- TAB 1: CAKE CUTTING 🌼 -->
+            <section class="tab-panel active" id="cake-cut-tab">
+                <div class="cake-cutting-container">
+                    <div class="wall-background">
+                        <!-- Black cursive banner "Happy Birthday" -->
+                        <div class="birthday-banner-text">Happy Birthday</div>
+                        <!-- Garland bows -->
+                        <div class="garland-bow bow-1">🎀</div>
+                        <div class="garland-bow bow-2">🎀</div>
+                        <div class="garland-bow bow-3">🎀</div>
+                        <div class="garland-bow bow-4">🎀</div>
+                        <div class="garland-bow bow-5">🎀</div>
+                        <div class="garland-bow bow-6">🎀</div>
+                        <!-- Hanging lights garland -->
+                        <div class="hanging-lights"></div>
+                    </div>
+                    
+                    <div class="cake-instructions">Lift the knife to cut the cake! 🎂</div>
+                    
+                    <!-- Blooming tulips at corners -->
+                    <div class="corner-floral floral-left">🌷</div>
+                    <div class="corner-floral floral-right">🌷</div>
+                    
+                    <div class="cake-area">
+                        <!-- Pug Cake matching the image -->
+                        <div class="pug-cake-wrapper">
+                            <!-- The Plate -->
+                            <div class="cake-plate"></div>
+                            <!-- The tier -->
+                            <div class="cake-tier" id="interactive-cake">
+                                <!-- Left cut half -->
+                                <div class="cake-half cake-half-left">
+                                    <div class="cake-inside"></div>
+                                </div>
+                                <!-- Right cut half -->
+                                <div class="cake-half cake-half-right">
+                                    <div class="cake-inside"></div>
+                                </div>
+                                
+                                <!-- Pug Topper -->
+                                <div class="pug-topper">
+                                    <div class="pug-head">
+                                        <div class="pug-ears"></div>
+                                        <div class="pug-eyes"></div>
+                                        <div class="pug-snout"></div>
+                                        <div class="pug-tongue">👅</div>
+                                        <div class="pug-party-hat"></div>
+                                    </div>
+                                    <div class="pug-body">
+                                        <div class="pug-paws"></div>
+                                    </div>
+                                    <!-- Little mini cake next to pug -->
+                                    <div class="mini-topper-cake">🎂</div>
+                                    <!-- Dog bone treat -->
+                                    <div class="dog-bone"></div>
+                                </div>
+                                
+                                <!-- Bow on Cake -->
+                                <div class="cake-bow-decor">🎀</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Sweet Knife placed near the cake -->
+                        <div class="sweet-knife" id="interactive-knife">
+                            <svg viewBox="0 0 120 40" class="knife-svg">
+                                <path d="M5,20 L35,20 L40,25 L35,30 L5,30 Z" fill="#8e7d73" /> <!-- wood handle -->
+                                <path d="M40,22 L105,22 Q115,22 118,20 Q115,15 105,15 L40,15 Z" fill="#e0e0e0" stroke="#b0b0b0" stroke-width="0.5" /> <!-- silver blade -->
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Happy Birthday Sanvii animation text -->
+                    <div class="sanvii-birthday-banner hidden" id="sanvii-birthday-banner">
+                        <h2>Happy Birthday Sanvii 💖</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: HEARTFELT LETTER ⭐ -->
+            <section class="tab-panel" id="letter-tab">
+                <div class="letter-container">
+                    <div class="letter-paper glass-panel">
+                        <div class="letter-hearts-bg" id="letter-hearts-container"></div>
+                        <div class="letter-header">
+                            <span class="letter-date" id="letter-date-display">August 15, 2006</span>
+                            <h2>Dearest <span class="birthday-star-name">Yaminiii</span>, ⭐</h2>
+                        </div>
+                        <div class="letter-body">
+                            <p class="typewriter-text">From the very instant destiny ordained our paths to converge, the monochrome of my existence surrendered to a symphony of radiant hues, boundless joy, and a serenity so profound that I had never imagined it possible. Your presence has become the rhythm beneath every cherished memory, the quiet sanctuary where my soul finds repose, and the luminous constant that transforms even the ordinary into something extraordinary.</p>
+                            <p class="typewriter-text">On this most auspicious day, I celebrate not merely the anniversary of your birth, but the incomparable soul you embody—graceful beyond measure, exquisitely kind, and infinitely precious. You are the rarest masterpiece life has ever entrusted me with: the reason behind my most genuine smiles, the haven where my heart feels irrevocably at home, and the most beautiful journey I could ever hope to undertake.</p>
+                            <p class="typewriter-text">May the year unfolding before you be adorned with celestial blessings, unbounded wonder, and every aspiration your heart has ever whispered to the universe. May each sunrise unveil new miracles, every fleeting moment become a treasured memory, and every dream find its destined place within reality.</p>
+                            <p class="typewriter-text">Happy Birthday to the most extraordinary soul I have ever known. May your life forever be as breathtaking and magnificent as the light</p>
+                        </div>
+                        <div class="letter-footer">
+                            <span class="letter-seal">❤️</span>
+                            <p class="letter-signature">With all my Endearment,</p>
+                            <p class="letter-sig-name">Pushkar</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: OUR JOURNEY TIMER ⏳ -->
+            <section class="tab-panel" id="journey-tab">
+                <div class="journey-container">
+                    <h2 class="section-title">Seconds Into Forever ⏳</h2>
+                    <p class="instructions">Every single moment spent on earth is cherished</p>
+                    
+                    <!-- Live Relationship Clock Grid -->
+                    <div class="clock-grid">
+                        <div class="clock-card glass-panel">
+                            <span class="clock-number" id="timer-years">00</span>
+                            <span class="clock-label">Years</span>
+                        </div>
+                        <div class="clock-card glass-panel">
+                            <span class="clock-number" id="timer-months">00</span>
+                            <span class="clock-label">Months</span>
+                        </div>
+                        <div class="clock-card glass-panel">
+                            <span class="clock-number" id="timer-days">00</span>
+                            <span class="clock-label">Days</span>
+                        </div>
+                        <div class="clock-card glass-panel">
+                            <span class="clock-number" id="timer-hours">00</span>
+                            <span class="clock-label">Hours</span>
+                        </div>
+                        <div class="clock-card glass-panel">
+                            <span class="clock-number" id="timer-minutes">00</span>
+                            <span class="clock-label">Minutes</span>
+                        </div>
+                        <div class="clock-card glass-panel">
+                            <span class="clock-number" id="timer-seconds">00</span>
+                            <span class="clock-label">Seconds</span>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Pulse Circle Graphic -->
+                    <div class="pulse-graphics">
+                        <div class="circle-graphic graphic-1"></div>
+                        <div class="circle-graphic graphic-2"></div>
+                        <div class="graphic-center-text">Since 15.08.2006</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: OUR MILESTONES TIMELINE 📅 -->
+            <section class="tab-panel" id="milestones-tab">
+                <div class="timeline-container">
+                    <!-- Floating margin decorations -->
+                    <div class="timeline-decoration decor-left">🌸</div>
+                    <div class="timeline-decoration decor-right">✨</div>
+                    <div class="timeline-decoration decor-left-2">🍃</div>
+                    <div class="timeline-decoration decor-right-2">🌷</div>
+
+                    <h2 class="section-title">Memory Lane 🗓️</h2>
+                     <p class="instructions">Take a walk through the beautiful moments we have shared together on our journey.</p>
+                    
+                    <div class="timeline-wrapper">
+                        <!-- Timeline spine line -->
+                        <div class="timeline-line"></div>
+                        
+                        <div class="timeline-nodes-list" id="timeline-nodes-container">
+                            <!-- Node 1 -->
+                            <div class="timeline-node left-node">
+                                <div class="node-dot"></div>
+                                <div class="node-content glass-panel">
+                                    <span class="node-date">December 23, 2023</span>
+                                    <h3>The Day We Met 💬</h3>
+                                    <p>A simple conversation that turned into hours of talking. It felt like finding a piece of myself I didn't know was missing.</p>
+                                    <div class="polaroid-wrapper">
+                                        <div class="polaroid">
+                                            <div class="polaroid-img-wrapper">
+                                                <img src="WhatsApp Image 226-08-14 at 2.40.39 AM.jpeg" alt="Where it began">
+                                            </div>
+                                            <div class="polaroid-caption">Where it began ✨</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Node 2 -->
+                            <div class="timeline-node right-node">
+                                <div class="node-dot"></div>
+                                <div class="node-content glass-panel">
+                                    <span class="node-date">July 21, 2024</span>
+                                    <h3>First Talkk ☕</h3>
+                                    <p>One phone call, countless smiles, and an unspoken connection—that was the moment I realized you were unlike anyone I had ever known.</p>
+                                    <div class="polaroid-wrapper">
+                                        <div class="polaroid">
+                                            <div class="polaroid-img-wrapper">
+                                                <img src="WhatsApp Image 2026-08-14 a2.40.38 AM.jpeg" alt="Sweet memories">
+                                            </div>
+                                            <div class="polaroid-caption">Sweet memories ☕</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Node 3 -->
+                            <div class="timeline-node left-node">
+                                <div class="node-dot"></div>
+                                <div class="node-content glass-panel">
+                                    <span class="node-date">August 15, 2026</span>
+                                    <h3>Happy Birthdayy 🎂</h3>
+                                    <p>Celebrating the most wonderful day—the birthday of the most precious soul. May your day be filled with infinite smiles, warm hugs, and all the magic you deserve!</p>
+                                    <div class="polaroid-wrapper">
+                                        <div class="polaroid">
+                                            <div class="polaroid-img-wrapper">
+                                                <img src="WhatsApp Image 2026-08-14 at 2.40.37 .jpeg" alt="Happy Birthday Yaminiii!">
+                                            </div>
+                                            <div class="polaroid-caption">Happy Birthday Yaminiii! 🎂</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Node 4 -->
+                            <div class="timeline-node right-node">
+                                <div class="node-dot"></div>
+                                <div class="node-content glass-panel">
+                                    <span class="node-date">Beyond ✨</span>
+                                    <h3>Meet Soon ⏳</h3>
+                                    <p>Counting down the moments until we meet. The distance only makes the anticipation sweeter and the memories more cherished. Can't wait to see you soon!</p>
+                                    <div class="polaroid-wrapper">
+                                        <div class="polaroid">
+                                            <div class="polaroid-img-wrapper">
+                                                <img src="WhatsAp Image 2026-08-14 at 2.40.39 AM.jpeg" alt="Waiting for our next chapter">
+                                            </div>
+                                            <div class="polaroid-caption">Waiting for our next chapter ⏳</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CUSTOM VOICE NOTE PLAYER 🌷 -->
+            <section class="tab-panel" id="voice-tab">
+                <div class="voice-container glass-panel">
+                    <h2 class="section-title">A Message For Your Ears 🎙️</h2>
+                    <p class="instructions">Click play below to hear a special birthday voice note dedicated to you.</p>
+                    
+                    <div class="voice-player-card">
+                        <!-- Vinyl Player / Tape Graphic -->
+                        <div class="vinyl-wrapper">
+                            <div class="vinyl-disc" id="vinyl-disc">
+                                <div class="vinyl-label">
+                                    <span class="label-heart">🎵</span>
+                                </div>
+                            </div>
+                            <div class="stylus-arm" id="stylus-arm"></div>
+                        </div>
+
+                        <!-- Canvas Waveform Visualizer -->
+                        <div class="visualizer-wrapper">
+                            <canvas id="voice-waveform-canvas"></canvas>
+                        </div>
+
+                        <!-- Player Controls -->
+                        <div class="voice-controls">
+                            <button class="voice-play-btn" id="voice-play-btn">
+                                <!-- Play Icon -->
+                                <svg viewBox="0 0 24 24" class="icon-voice-play" id="icon-voice-play">
+                                    <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                                </svg>
+                                <!-- Pause Icon -->
+                                <svg viewBox="0 0 24 24" class="icon-voice-pause hidden" id="icon-voice-pause">
+                                    <path d="M14,19H18V5H14M6,19H10V5H6V19Z"/>
+                                </svg>
+                            </button>
+
+                            <div class="progress-bar-container">
+                                <span class="time-display" id="voice-current-time">0:00</span>
+                                <input type="range" class="voice-slider" id="voice-slider" min="0" max="100" value="0">
+                                <span class="time-display" id="voice-duration">0:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Custom Voice Audio Object -->
+                        <audio id="voice-audio-element" src="WhatsApp Audio 2026-08-14 at 11.59.55 AM.mp4"></audio>
+                    </div>
+
+                    <!-- Voice Transcription Scrolling Box -->
+                    <div class="transcript-box">
+                        <h3>Letter Transcription 📝</h3>
+                        <div class="transcript-scroll" id="transcript-scroll">
+                            <p class="transcript-line active" data-time="0">Hey Rasmalaii! 👋</p>
+                            <p class="transcript-line" data-time="2">I just wanted to wish you the happiesttt birthdayyy! 🥳</p>
+                            <p class="transcript-line" data-time="5">hope this new chapter of your life is filled with bohot saari khushiyaan, achhi sehat, endless smiles, and countless pyaari memories.</p>
+                            <p class="transcript-line" data-time="13">Once again, happiesttt birthdayyy, Sanvii! 🎂✨</p>
+                            <p class="transcript-line" data-time="16">keep smiling, and take careeeee!</p>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid Bouquet Box -->
+                    <div class="bouquet-container glass-panel" style="margin-top: 35px; text-align: center;">
+                        <h3 style="font-family: var(--font-heading); color: var(--gold-dark); margin-bottom: 20px;">A Bouquet of Memories 💐</h3>
+                        <div class="polaroid-bouquet-wrapper">
+                            <div class="polaroid-bouquet">
+                                <!-- Back Wrapping Paper -->
+                                <div class="wrapping-back"></div>
+
+                                <!-- Polaroid Photos in Bouquet -->
+                                <div class="bouquet-photo photo-1">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 226-08-14 at 2.40.39 AM.jpeg" alt="Memory 1">
+                                        <div class="polaroid-mini-caption">Yaminiii ✨</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-2">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 a2.40.38 AM.jpeg" alt="Memory 2">
+                                        <div class="polaroid-mini-caption">Smiling Bright 💖</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-3">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at 2.40.37 .jpeg" alt="Memory 3">
+                                        <div class="polaroid-mini-caption">Precious Soul 🌸</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-4">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsAp Image 2026-08-14 at 2.40.39 AM.jpeg" alt="Memory 4">
+                                        <div class="polaroid-mini-caption">Angel Eyes 💕</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-5">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at 2.40.36 AM.jpeg" alt="Memory 5">
+                                        <div class="polaroid-mini-caption">Sweet Moments 🌷</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-6">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at 2.40.37 AM.jpeg" alt="Memory 6">
+                                        <div class="polaroid-mini-caption">Pure Joy ✨</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-7">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at 2.40.37 A.jpeg" alt="Memory 7">
+                                        <div class="polaroid-mini-caption">Dreamer 🌟</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-8">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at.jpeg" alt="Memory 8">
+                                        <div class="polaroid-mini-caption">Cute Pout 🥰</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-9">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at 2.40.3.jpeg" alt="Memory 9">
+                                        <div class="polaroid-mini-caption">Lovely Smile 💖</div>
+                                    </div>
+                                </div>
+                                <div class="bouquet-photo photo-10">
+                                    <div class="polaroid-mini">
+                                        <img src="WhatsApp Image 2026-08-14 at 2.40..jpeg" alt="Memory 10">
+                                        <div class="polaroid-mini-caption">Radiant 🌸</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Lush Flowers Layer -->
+                                <div class="bouquet-roses-realistic">
+                                    <span class="rose-emoji">🌹</span>
+                                    <span class="rose-emoji">🌸</span>
+                                    <span class="rose-emoji">🌹</span>
+                                    <span class="rose-emoji">🌷</span>
+                                    <span class="rose-emoji">🌹</span>
+                                    <span class="rose-emoji">🌸</span>
+                                    <span class="rose-emoji">🌹</span>
+                                    <span class="rose-emoji">🌷</span>
+                                </div>
+                                
+                                <!-- Realistic Wrapping Paper Front Layer -->
+                                <div class="wrapping-front">
+                                    <div class="wrap-flap wrap-left"></div>
+                                    <div class="wrap-flap wrap-right"></div>
+                                    <div class="wrap-ribbon-bow">
+                                        <svg viewBox="0 0 100 80" class="ribbon-svg">
+                                            <path d="M50,40 C20,10 10,30 50,40" fill="var(--rose-gold)" opacity="0.95"/>
+                                            <path d="M50,40 C80,10 90,30 50,40" fill="var(--rose-gold)" opacity="0.95"/>
+                                            <path d="M50,40 C35,25 30,35 50,40" fill="#a67c8e" opacity="0.6"/>
+                                            <path d="M50,40 C65,25 70,35 50,40" fill="#a67c8e" opacity="0.6"/>
+                                            <path d="M50,40 Q30,65 20,75" fill="none" stroke="var(--rose-gold)" stroke-width="6" stroke-linecap="round"/>
+                                            <path d="M50,40 Q70,65 80,75" fill="none" stroke="var(--rose-gold)" stroke-width="6" stroke-linecap="round"/>
+                                            <circle cx="50" cy="40" r="7" fill="#fff" stroke="var(--rose-gold)" stroke-width="2"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <!-- Scripts -->
+    <script src="confetti.js"></script>
+    <script src="audio.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
